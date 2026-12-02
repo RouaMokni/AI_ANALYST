@@ -23,6 +23,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
+from dotenv import load_dotenv
 
 DB_PATH = os.path.join(tempfile.gettempdir(), "dar_souk.db")
 SAVE_FILE = "my_analyst.json"
@@ -822,4 +823,5 @@ def launch(api_key: str = "", share: bool = True, ask_llm=None, **kwargs):
 
 
 if __name__ == "__main__":  # Hugging Face Spaces: the key is stored as a secret
+    load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
     launch(os.environ.get("GEMINI_API_KEY", ""), share=False)
