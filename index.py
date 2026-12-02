@@ -811,7 +811,7 @@ FORCE_LIGHT_HEAD = """
 """
 
 
-def launch(api_key: str = "", share: bool = True, ask_llm=None, **kwargs):
+def launch(api_key: str = os.environ.get("GEMINI_API_KEY", ""), share: bool = True, ask_llm=None, **kwargs):
     if ask_llm is None:
         if not api_key or not api_key.strip():
             raise ValueError("Paste your Gemini API key first.")
